@@ -1,9 +1,10 @@
 const router = require('express').Router();
 const auth = require('../middleware/auth');
+const limiter = require('../middleware/limiter');
 const resources = require('../controllers/resources');
 const records = require('../controllers/records');
 
-router.use(auth);
+router.use(auth ,limiter);
 router.post('/resources', resources.create);
 
 router.get('/api/:resource', records.list);
