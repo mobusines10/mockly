@@ -5,6 +5,7 @@ const resources = require('../controllers/resources');
 const records = require('../controllers/records');
 
 router.use(auth ,limiter);
+router.post('/api/:resource/reset', resources.reset);
 router.post('/resources', resources.create);
 
 router.get('/api/:resource', records.list);
